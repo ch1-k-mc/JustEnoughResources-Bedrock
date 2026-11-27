@@ -1,0 +1,24 @@
+format = 4
+id = "github.com/ch1-k-mc/JustEnoughResources-Bedrock"
+version = "0.1.0"
+
+[info]
+name = "Just Enough Resources for Bedrock"
+description = "An unofficial Bedrock Edition (LeviLamina) port of the Java Edition mod Just Enough Resources: mob drops, dungeon loot, villager trades, plant drops, enchantments and ore distribution. Requires Just Enough Items for Bedrock. Non-commercial license."
+tags = ["platform:levilamina", "type:mod", "client", "utility", "recipes", "information"]
+logo = "https://raw.githubusercontent.com/ch1-k-mc/JustEnoughResources-Bedrock/main/docs/images/icon.png"
+
+# Client only. LeviLamina 26.60 has no "client" variant: the entry is picked by side.
+[[variants.""]]
+side = "client"
+platform = "win-x64"
+preserve = ["mods/JustEnoughResources/config/**"]
+
+[variants."".deps]
+"github.com/LiteLDev/LeviLamina" = "26.60.*"
+"github.com/ch1-k-mc/JustEnoughItems-Bedrock" = ">=0.1.0"
+
+[[variants."".assets]]
+type = "zip"
+urls = ["https://{{id}}/releases/download/v{{version}}/JustEnoughResources-client-windows-x64.zip"]
+place = [{ src = "JustEnoughResources/", dest = "mods/JustEnoughResources/" }]
